@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Апартаменты «Азов-Дизайн» в&nbsp;Голубицкой | Отдых у&nbsp;Азовского моря от&nbsp;3&nbsp;500&nbsp;руб.</title>
+  <meta name="description" content="Официальный сайт апартаментов «Азов-Дизайн» в&nbsp;станице Голубицкая (Краснодарский край). Комфортабельные дизайнерские апартаменты с&nbsp;бассейном, собственной кухней и&nbsp;первой линией моря. Телефон бронирования: +7&nbsp;(918)&nbsp;469-65-61.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Апартаменты «Азов-Дизайн» в Голубицкой — Отдых у моря">
+  <meta property="og:description" content="Дизайнерские апартаменты с бассейном и кухней у Азовского моря в ст. Голубицкая. Бронирование: +7 (918) 469-65-61.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Interactive Map Engine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME ENGINE
+       ========================================================================== */
+    :root {
+      /* Light Theme (Default) */
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #94A3B8;
+      
+      --accent: #0284C7; /* Azure Sea Blue */
+      --accent-hover: #0369A1;
+      --accent-light: rgba(2, 132, 199, 0.1);
+      --accent-glow: rgba(2, 132, 199, 0.25);
+
+      --success: #10B981;
+      --success-light: rgba(16, 185, 129, 0.12);
+      
+      --border-color: #E2E8F0;
+      --border-focus: #CBD5E1;
+      
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      --header-height: 80px;
+    }
+
+    [data-theme="dark"] {
+      /* Premium Deep Blue-Graphite Dark Theme */
+      --bg-primary: #0B1320;
+      --bg-secondary: #111C2E;
+      --bg-card: #16243B;
+      --bg-elevated: #1E2F4A;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      
+      --accent: #38BDF8;
+      --accent-hover: #0284C7;
+      --accent-light: rgba(56, 189, 248, 0.15);
+      --accent-glow: rgba(56, 189, 248, 0.3);
+      
+      --border-color: #233554;
+      --border-focus: #334B73;
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Reset & Core Setup */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden !important;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    img, svg, video, iframe {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Container Utility */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 60px 0;
+      }
+    }
+
+    /* Headings & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid rgba(2, 132, 199, 0.3);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 28px;
+      }
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 48px auto;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      outline: none;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+      transform: translateY(-2px);
+    }
+
+    /* Fade-in Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .header {
+      background: rgba(11, 19, 32, 0.9);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-light);
+      border: 1px solid rgba(2, 132, 199, 0.3);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .logo-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-phone-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .phone-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .phone-link:hover {
+      color: var(--accent);
+    }
+
+    .status-online {
+      font-size: 11px;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* Winking Theme Toggle Button */
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      transition: var(--transition);
+      position: relative;
+      animation: themeToggleWink 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .theme-toggle::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      animation: themeToggleGlow 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    @keyframes themeToggleWink {
+      0%, 75%, 100% { transform: scale(1) rotate(0deg); }
+      80% { transform: scale(1.18) rotate(-14deg); }
+      85% { transform: scale(1.22) rotate(14deg); }
+      90% { transform: scale(1.15) rotate(-8deg); }
+      95% { transform: scale(1.05) rotate(0deg); }
+    }
+
+    @keyframes themeToggleGlow {
+      0%, 75%, 100% { transform: scale(1); opacity: 0; }
+      82% { transform: scale(1.3); opacity: 0.6; }
+      90% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .theme-toggle .icon-sun { display: block; }
+    .theme-toggle .icon-moon { display: none; }
+
+    [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+
+    /* Mobile Hamburger */
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 992px) {
+      .nav-links, .header-phone-box {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Mobile Drawer Overlay */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 320px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mobile-drawer.active {
+      transform: translateX(0);
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 199;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .drawer-nav a {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION WITH BACKGROUND SLIDER
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding-top: calc(var(--header-height) + 60px);
+      padding-bottom: 100px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-slider-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      transform: scale(1.05);
+      animation: kenBurns 16s infinite ease-in-out;
+    }
+
+    .hero-slide.active {
+      opacity: 0.22;
+    }
+
+    [data-theme="dark"] .hero-slide.active {
+      opacity: 0.3;
+    }
+
+    @keyframes kenBurns {
+      0%, 100% { transform: scale(1.02); }
+      50% { transform: scale(1.1); }
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 32px;
+      }
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .hero-stat-item h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-bottom: 0;
+    }
+
+    /* Hero Form / Card */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .hero-card-header {
+      margin-bottom: 24px;
+    }
+
+    .hero-card-header h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-secondary);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    /* ==========================================================================
+       4. CONCEPT & USPs SECTION
+       ========================================================================== */
+    .usps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .usp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .usp-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .usp-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .usp-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .usp-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       5. APARTMENTS CATALOG & RATES
+       ========================================================================== */
+    .catalog-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .catalog-tab {
+      padding: 10px 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .catalog-tab.active, .catalog-tab:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .apartments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .apartment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .apartment-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .apartment-img-wrap {
+      position: relative;
+      height: 220px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .apartment-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .apartment-card:hover .apartment-img {
+      transform: scale(1.05);
+    }
+
+    .apartment-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 4px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(4px);
+    }
+
+    .apartment-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .apartment-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .apartment-price {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .apartment-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+
+    .apartment-spec-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .apartment-spec-val {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE QUIZ CALCULATOR
+       ========================================================================== */
+    .quiz-section {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .quiz-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-box {
+        padding: 24px 16px;
+      }
+    }
+
+    .quiz-progress-bar {
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+    }
+
+    .quiz-question {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-option {
+      padding: 16px 20px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-option:hover, .quiz-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .quiz-nav-btns {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       7. DYNAMIC BOOKING CALCULATOR
+       ========================================================================== */
+    .calc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 992px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-range-group {
+      margin-bottom: 24px;
+    }
+
+    .calc-range-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .calc-range-val {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: 5px;
+      accent-color: var(--accent);
+    }
+
+    .calc-result-box {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .calc-result-price {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 12px 0 20px 0;
+    }
+
+    /* ==========================================================================
+       8. LOCATION & MAP SECTION
+       ========================================================================== */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 992px) {
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contacts-info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-item-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .contact-item-content p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .map-box {
+      width: 100%;
+      min-height: 420px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       9. INTERACTIVE ONLINE CHAT WIDGET
+       ========================================================================== */
+    .chat-widget-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 62px;
+      height: 62px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      cursor: pointer;
+      z-index: 150;
+      transition: var(--transition);
+    }
+
+    .chat-widget-btn:hover {
+      transform: scale(1.1);
+      background: var(--accent-hover);
+    }
+
+    .chat-badge-num {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-primary);
+    }
+
+    .chat-box-popup {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      height: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 151;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.95);
+      transition: var(--transition);
+    }
+
+    .chat-box-popup.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .chat-box-header {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-manager-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+
+    .chat-manager-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .chat-manager-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .chat-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .chat-box-body {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-primary);
+    }
+
+    .chat-msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .chat-msg.manager {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.user {
+      background: var(--accent);
+      color: #FFFFFF;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chat-chip {
+      padding: 6px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chat-chip:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .chat-box-footer {
+      padding: 12px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      font-size: 13px;
+    }
+
+    .chat-send-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       10. MODALS & FOOTER
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      padding: 36px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95);
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 30px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER SECTION
+       ========================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">🌊</div>
+        <div>
+          Азов-Дизайн
+          <span class="logo-sub">Апартаменты • Голубицкая</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">Об апартаментах</a></li>
+          <li><a href="#apartments">Номера и цены</a></li>
+          <li><a href="#quiz">Подбор дат</a></li>
+          <li><a href="#calc">Калькулятор</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-phone-box">
+          <a href="tel:+79184696561" class="phone-link">+7 (918) 469-65-61</a>
+          <span class="status-online"><span class="status-dot"></span> Открыто бронирование на 2026</span>
+        </div>
+
+        <!-- Eye-Catching Winking Theme Switcher Button -->
+        <button class="theme-toggle" id="themeToggle" title="Переключить тему оформления">
+          <svg class="icon-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="btn btn-primary" onclick="openModal('modalCallback')">Забронировать</button>
+
+        <button class="hamburger" id="mobileMenuBtn" aria-label="Открыть меню">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div>
+      <div class="drawer-header">
+        <a href="#" class="logo">
+          <div class="logo-icon">🌊</div>
+          <span>Азов-Дизайн</span>
+        </a>
+        <button class="drawer-close" id="drawerClose">&times;</button>
+      </div>
+      <ul class="drawer-nav">
+        <li><a href="#about" onclick="closeDrawer()">Об апартаментах</a></li>
+        <li><a href="#apartments" onclick="closeDrawer()">Номера и цены</a></li>
+        <li><a href="#quiz" onclick="closeDrawer()">Подбор дат</a></li>
+        <li><a href="#calc" onclick="closeDrawer()">Калькулятор</a></li>
+        <li><a href="#contacts" onclick="closeDrawer()">Контакты</a></li>
+      </ul>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 30px;">
+      <a href="tel:+79184696561" class="phone-link" style="font-size: 18px; justify-content: center;">+7 (918) 469-65-61</a>
+      <button class="btn btn-primary" onclick="closeDrawer(); openModal('modalCallback');">Забронировать</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       HERO SECTION WITH BACKGROUND SLIDER
+       ========================================================================== -->
+  <section class="hero">
+    <div class="hero-slider-bg">
+      <div class="hero-slide active" style="background-image: url('images/image_9.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/image_8.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('images/image_5.jpg');"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-grid">
+        <div class="hero-content fade-in">
+          <div class="badge">🌴 Отдых у моря • Краснодарский край</div>
+          <h1>Апартаменты «Азов-Дизайн» в&nbsp;Голубицкой от&nbsp;3&nbsp;500&nbsp;руб/сутки</h1>
+          <p>Комфортабельный семейный отдых на&nbsp;первой линии Азовского моря. Бассейн с&nbsp;подогревом, собственные кухни, дизайнерский интерьер и&nbsp;приватная охраняемая территория.</p>
+
+          <div class="hero-actions">
+            <a href="#apartments" class="btn btn-primary">Выбрать апартамент</a>
+            <button class="btn btn-secondary" onclick="openModal('modalCallback')">Проверить даты</button>
+          </div>
+
+          <div class="hero-stats-grid">
+            <div class="hero-stat-item">
+              <h3>1 линия</h3>
+              <p>2 минуты до песчаного пляжа</p>
+            </div>
+            <div class="hero-stat-item">
+              <h3>Бассейн</h3>
+              <p>Подогреваемая чаша и&nbsp;шезлонги</p>
+            </div>
+            <div class="hero-stat-item">
+              <h3>Кухни</h3>
+              <p>В каждом номере бытовая техника</p>
+            </div>
+            <div class="hero-stat-item">
+              <h3>Беседки</h3>
+              <p>Мангальная зона и&nbsp;барбекю</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card fade-in">
+          <div class="hero-card-header">
+            <h3>Забронировать номер с&nbsp;кешбэком и&nbsp;скидкой</h3>
+            <p>Оставьте номер — администратор свяжется с&nbsp;вами и&nbsp;зафиксирует выгодные условия проживания.</p>
+          </div>
+
+          <form onsubmit="handleFormSubmit(event, 'Заявка из Hero-секции')">
+            <div class="form-group">
+              <label class="form-label">Ваше имя</label>
+              <input type="text" class="form-control" placeholder="Александр" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Номер телефона</label>
+              <input type="tel" class="form-control" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Желаемый апартамент</label>
+              <select class="form-control">
+                <option>Студия «Комфорт» (от 3 500 ₽/сут)</option>
+                <option>Делюкс с террасой (от 5 200 ₽/сут)</option>
+                <option>2-комнатные семейные (от 7 500 ₽/сут)</option>
+                <option>Премиум-Люкс у моря (от 9 800 ₽/сут)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Забронировать со&nbsp;скидкой</button>
+            <p style="font-size: 11px; color: var(--text-subtle); text-align: center; margin-top: 12px;">
+              Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ABOUT & INFRASTRUCTURE SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="about">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Сервис и удобства</div>
+        <h2 class="section-title">Всё для незабываемого отдыха у&nbsp;моря</h2>
+        <p class="section-subtitle">В апартаментах «Азов-Дизайн» мы позаботились о&nbsp;каждой детали, чтобы вы наслаждались южным солнцем и&nbsp;комфортом премиум-класса.</p>
+      </div>
+
+      <div class="usps-grid">
+        <div class="usp-card fade-in">
+          <div class="usp-icon">🏊‍♂️</div>
+          <h3 class="usp-title">Бассейн с&nbsp;подогревом и&nbsp;зона загара</h3>
+          <p class="usp-desc">Открытый кристально чистый бассейн с&nbsp;комфортной температурой воды, выделенной детской секцией и&nbsp;удобными шезлонгами для&nbsp;принятия солнечных ванн.</p>
+        </div>
+
+        <div class="usp-card fade-in">
+          <div class="usp-icon">🏖️</div>
+          <h3 class="usp-title">Первая линия Азовского моря</h3>
+          <p class="usp-desc">Всего пару минут пешком до&nbsp;золотого песчаного пляжа с&nbsp;мягким входом в&nbsp;воду — идеальные условия для&nbsp;безопасного купания с&nbsp;детьми.</p>
+        </div>
+
+        <div class="usp-card fade-in">
+          <div class="usp-icon">🍳</div>
+          <h3 class="usp-title">Собственная полностью оборудованная кухня</h3>
+          <p class="usp-desc">В каждом апартаменте есть варочная панель, холодильник, микроволновая печь, чайник, комплект посуды и&nbsp;уютная обеденная зона.</p>
+        </div>
+
+        <div class="usp-card fade-in">
+          <div class="usp-icon">🍖</div>
+          <h3 class="usp-title">Мангальный комплекс и&nbsp;беседки</h3>
+          <p class="usp-desc">Благоустроенная зеленая территория с&nbsp;беседками и&nbsp;оборудованными мангальными зонами для&nbsp;вечерних барбекю с&nbsp;семьей и&nbsp;друзьями.</p>
+        </div>
+
+        <div class="usp-card fade-in">
+          <div class="usp-icon">📶</div>
+          <h3 class="usp-title">Высокоскоростной Wi-Fi и&nbsp;Smart TV</h3>
+          <p class="usp-desc">Бесплатный стабильный интернет по&nbsp;всей территории и&nbsp;современные телевизоры со&nbsp;Smart TV в&nbsp;каждом номере.</p>
+        </div>
+
+        <div class="usp-card fade-in">
+          <div class="usp-icon">🚗</div>
+          <h3 class="usp-title">Закрытая охраняемая парковка</h3>
+          <p class="usp-desc">Приватная огороженная территория с&nbsp;видеонаблюдением и&nbsp;бесплатной автомобильной парковкой для&nbsp;всех гостей комплекса.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       APARTMENTS CATALOG & RATES SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="apartments" style="background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Номера и цены</div>
+        <h2 class="section-title">Каталог дизайнерских апартаментов</h2>
+        <p class="section-subtitle">Выберите подходящий вариант размещения для&nbsp;романтического отдыха вдвоем или большая номера для&nbsp;всей семьи.</p>
+      </div>
+
+      <div class="catalog-tabs fade-in">
+        <button class="catalog-tab active" onclick="filterCatalog('all', this)">Все категории</button>
+        <button class="catalog-tab" onclick="filterCatalog('studio', this)">Студии</button>
+        <button class="catalog-tab" onclick="filterCatalog('deluxe', this)">Делюкс с террасой</button>
+        <button class="catalog-tab" onclick="filterCatalog('family', this)">Семейные 2-комнатные</button>
+        <button class="catalog-tab" onclick="filterCatalog('suite', this)">Премиум-Люкс</button>
+      </div>
+
+      <div class="apartments-grid">
+        <!-- Studio -->
+        <div class="apartment-card fade-in" data-type="studio">
+          <div class="apartment-img-wrap">
+            <img src="images/image_4.jpg" alt="Студия Комфорт" class="apartment-img">
+            <div class="apartment-badge">До 3 гостей</div>
+          </div>
+          <div class="apartment-content">
+            <div>
+              <div class="apartment-title">Студия «Комфорт» 28&nbsp;м²</div>
+              <div class="apartment-price">от 3 500 ₽/сут</div>
+            </div>
+            <div class="apartment-specs">
+              <div class="apartment-spec-row">
+                <span>Спальные места:</span>
+                <span class="apartment-spec-val">Двуспальная кровать + диван</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Оснащение:</span>
+                <span class="apartment-spec-val">Кухня, С/У, Кондиционер</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Балкон:</span>
+                <span class="apartment-spec-val">С видом на территорию</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="openPlanModal('Студия Комфорт 28 м²', '3 500 ₽/сут')">Забронировать</button>
+          </div>
+        </div>
+
+        <!-- Deluxe -->
+        <div class="apartment-card fade-in" data-type="deluxe">
+          <div class="apartment-img-wrap">
+            <img src="images/image_1.jpg" alt="Делюкс с террасой" class="apartment-img">
+            <div class="apartment-badge">Хит продаж</div>
+          </div>
+          <div class="apartment-content">
+            <div>
+              <div class="apartment-title">Делюкс с&nbsp;террасой 40&nbsp;м²</div>
+              <div class="apartment-price">от 5 200 ₽/сут</div>
+            </div>
+            <div class="apartment-specs">
+              <div class="apartment-spec-row">
+                <span>Вместимость:</span>
+                <span class="apartment-spec-val">до 4 гостей</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Особенность:</span>
+                <span class="apartment-spec-val">Приватная летняя терраса</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Вид:</span>
+                <span class="apartment-spec-val">На бассейн и сад</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="openPlanModal('Делюкс с террасой 40 м²', '5 200 ₽/сут')">Забронировать</button>
+          </div>
+        </div>
+
+        <!-- Family -->
+        <div class="apartment-card fade-in" data-type="family">
+          <div class="apartment-img-wrap">
+            <img src="images/image_6.jpg" alt="Семейные 2-комнатные" class="apartment-img">
+            <div class="apartment-badge">Идеально для семьи</div>
+          </div>
+          <div class="apartment-content">
+            <div>
+              <div class="apartment-title">Семейные 2-комнатные 55&nbsp;м²</div>
+              <div class="apartment-price">от 7 500 ₽/сут</div>
+            </div>
+            <div class="apartment-specs">
+              <div class="apartment-spec-row">
+                <span>Планировка:</span>
+                <span class="apartment-spec-val">2 изолированные спальни</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Вместимость:</span>
+                <span class="apartment-spec-val">до 6 гостей</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Кухня:</span>
+                <span class="apartment-spec-val">Полноразмерный гарнитур</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="openPlanModal('Семейные 2-комнатные 55 м²', '7 500 ₽/сут')">Забронировать</button>
+          </div>
+        </div>
+
+        <!-- Suite -->
+        <div class="apartment-card fade-in" data-type="suite">
+          <div class="apartment-img-wrap">
+            <img src="images/image_7.jpg" alt="Премиум-Люкс у моря" class="apartment-img">
+            <div class="apartment-badge">Премиум выбор</div>
+          </div>
+          <div class="apartment-content">
+            <div>
+              <div class="apartment-title">Премиум-Люкс у&nbsp;моря 68&nbsp;м²</div>
+              <div class="apartment-price">от 9 800 ₽/сут</div>
+            </div>
+            <div class="apartment-specs">
+              <div class="apartment-spec-row">
+                <span>Особенность:</span>
+                <span class="apartment-spec-val">Панорама моря, панорамные окна</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Вместимость:</span>
+                <span class="apartment-spec-val">до 6 гостей</span>
+              </div>
+              <div class="apartment-spec-row">
+                <span>Интерьер:</span>
+                <span class="apartment-spec-val">Дизайнерская мебель и стиль</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="openPlanModal('Премиум-Люкс у моря 68 м²', '9 800 ₽/сут')">Забронировать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERACTIVE QUIZ BOOKING SECTION
+       ========================================================================== -->
+  <section class="section-padding quiz-section" id="quiz">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Онлайн-подбор дат</div>
+        <h2 class="section-title">Рассчитайте стоимость отдыха за&nbsp;1 минуту</h2>
+        <p class="section-subtitle">Ответьте на&nbsp;3 простых вопроса, и&nbsp;администратор подберет лучшие свободные варианты со&nbsp;скидкой до&nbsp;15%.</p>
+      </div>
+
+      <div class="quiz-box fade-in">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgress"></div>
+        </div>
+
+        <form id="quizForm" onsubmit="handleQuizSubmit(event)">
+          <!-- Step 1 -->
+          <div class="quiz-step active" id="quizStep1">
+            <div class="quiz-question">В какой месяц планируете заезд?</div>
+            <div class="quiz-options-grid">
+              <div class="quiz-option" onclick="selectQuizOption(this, 'Май - Июнь')">
+                <span>🌸 Май – Июнь (Начало сезона)</span>
+              </div>
+              <div class="quiz-option" onclick="selectQuizOption(this, 'Июль - Август')">
+                <span>☀️ Июль – Август (Пик лета)</span>
+              </div>
+              <div class="quiz-option" onclick="selectQuizOption(this, 'Сентябрь')">
+                <span>🍂 Сентябрь (Бархатный сезон)</span>
+              </div>
+              <div class="quiz-option" onclick="selectQuizOption(this, 'Уточнить варианты')">
+                <span>🗓️ Еще выбираю даты</span>
+              </div>
+            </div>
+            <div class="quiz-nav-btns">
+              <div></div>
+              <button type="button" class="btn btn-primary" onclick="nextQuizStep(2)">Далее &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="quiz-step" id="quizStep2">
+            <div class="quiz-question">Сколько человек будет проживать?</div>
+            <div class="quiz-options-grid">
+              <div class="quiz-option" onclick="selectQuizOption(this, '2 гостя')">
+                <span>👩‍❤️‍👨 2 гостя (Пара)</span>
+              </div>
+              <div class="quiz-option" onclick="selectQuizOption(this, '3-4 гостя')">
+                <span>👨‍👩‍👧 3 – 4 гостя (Семья)</span>
+              </div>
+              <div class="quiz-option" onclick="selectQuizOption(this, '5-6 гостей')">
+                <span>👨‍👩‍👧‍👦 5 – 6 гостей (Большая семья)</span>
+              </div>
+              <div class="quiz-option" onclick="selectQuizOption(this, 'Компания 6+')">
+                <span>🎉 Компания от 6 человек</span>
+              </div>
+            </div>
+            <div class="quiz-nav-btns">
+              <button type="button" class="btn btn-secondary" onclick="prevQuizStep(1)">&larr; Назад</button>
+              <button type="button" class="btn btn-primary" onclick="nextQuizStep(3)">Далее &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 3 (Final) -->
+          <div class="quiz-step" id="quizStep3">
+            <div class="quiz-question">Почти готово! Куда прислать подборку свободных номеров?</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+              <div class="form-group">
+                <label class="form-label">Ваше имя</label>
+                <input type="text" id="quizName" class="form-control" placeholder="Александр" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Номер телефона</label>
+                <input type="tel" id="quizPhone" class="form-control" placeholder="+7 (___) ___-__-__" required>
+              </div>
+            </div>
+            <div class="quiz-nav-btns">
+              <button type="button" class="btn btn-secondary" onclick="prevQuizStep(2)">&larr; Назад</button>
+              <button type="submit" class="btn btn-primary">Получить свободные варианты со&nbsp;скидкой 15%</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       DYNAMIC BOOKING CALCULATOR SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="calc">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Онлайн-расчет</div>
+        <h2 class="section-title">Калькулятор стоимости проживания</h2>
+        <p class="section-subtitle">Укажите количество ночей и&nbsp;гостей, чтобы узнать ориентировочную стоимость вашего отдыха.</p>
+      </div>
+
+      <div class="calc-card fade-in">
+        <div class="calc-grid">
+          <div>
+            <div class="calc-range-group">
+              <div class="calc-range-header">
+                <span>Количество ночей проживания:</span>
+                <span class="calc-range-val" id="valNights">7 ночей</span>
+              </div>
+              <input type="range" id="rangeNights" min="3" max="30" step="1" value="7" oninput="updateBookingCalc()">
+            </div>
+
+            <div class="calc-range-group">
+              <div class="calc-range-header">
+                <span>Категория апартаментов:</span>
+                <span class="calc-range-val" id="valCategory">Делюкс с террасой (5 200 ₽/сут)</span>
+              </div>
+              <select id="selectCategory" class="form-control" style="margin-top: 8px;" onchange="updateBookingCalc()">
+                <option value="3500">Студия «Комфорт» — 3 500 ₽/сут</option>
+                <option value="5200" selected>Делюкс с террасой — 5 200 ₽/сут</option>
+                <option value="7500">Семейные 2-комнатные — 7 500 ₽/сут</option>
+                <option value="9800">Премиум-Люкс у моря — 9 800 ₽/сут</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-result-box">
+            <div style="font-weight: 600; font-size: 15px; color: var(--text-muted);">Итоговая стоимость проживания:</div>
+            <div class="calc-result-price" id="resTotalPrice">36 400 ₽</div>
+            <p style="font-size: 13px; color: var(--text-subtle); margin-bottom: 20px;">В стоимость входит: бассейн, Wi-Fi, шезлонги и мангалы.</p>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openModal('modalCallback')">Забронировать выбранные даты</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACTS & INTERACTIVE LEAFLET MAP SECTION
+       ========================================================================== -->
+  <section class="section-padding" id="contacts" style="background: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="text-center fade-in">
+        <div class="badge">Контакты и расположение</div>
+        <h2 class="section-title">Ждем вас на&nbsp;отдых в&nbsp;Голубицкую!</h2>
+        <p class="section-subtitle">Апартаменты «Азов-Дизайн» расположен в&nbsp;самом живописном и&nbsp;удобном месте станицы Голубицкая на&nbsp;берегу Азовского моря.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contacts-info-card fade-in">
+          <div>
+            <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 24px;">Контакты «Азов-Дизайн»</h3>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-content">
+                <h4>Адрес апартаментов</h4>
+                <p>Краснодарский край, Темрюкский район, ст.&nbsp;Голубицкая</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-content">
+                <h4>Телефон бронирования</h4>
+                <p><a href="tel:+79184696561" style="font-weight: 700; color: var(--accent);">+7 (918) 469-65-61</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">🕒</div>
+              <div class="contact-item-content">
+                <h4>Режим работы службы приема</h4>
+                <p>Администратор и служба заселения: Круглосуточно (24/7)</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">🏖️</div>
+              <div class="contact-item-content">
+                <h4>Расстояние до моря</h4>
+                <p>Первая береговая линия (2 минуты ходьбы до пляжа)</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="openModal('modalCallback')">Запросить бронь по телефону</button>
+        </div>
+
+        <div class="map-box fade-in" id="map"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERACTIVE ONLINE CHAT WIDGET
+       ========================================================================== -->
+  <div class="chat-widget-btn" id="chatToggle" title="Онлайн-чат службы бронирования">
+    <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <div class="chat-badge-num">1</div>
+  </div>
+
+  <div class="chat-box-popup" id="chatPopup">
+    <div class="chat-box-header">
+      <div class="chat-manager-info">
+        <img src="images/image_2.jpg" alt="Администратор Елена" class="chat-avatar">
+        <div>
+          <div class="chat-manager-name">Елена</div>
+          <div class="chat-manager-role">Служба бронирования «Азов-Дизайн»</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chatClose">&times;</button>
+    </div>
+
+    <div class="chat-box-body" id="chatBody">
+      <div class="chat-msg manager">
+        Здравствуйте! 🌊 Подсказать свободные даты на отдых в Голубицкой или сориентировать по стоимости номеров?
+      </div>
+      <div class="chat-quick-chips">
+        <div class="chat-chip" onclick="sendQuickChatMsg('🌊 Свободные даты')">🌊 Свободные даты</div>
+        <div class="chat-chip" onclick="sendQuickChatMsg('💰 Узнать цены на сезон')">💰 Узнать цены на сезон</div>
+        <div class="chat-chip" onclick="sendQuickChatMsg('🏊 Про бассейн и пляж')">🏊 Про бассейн и пляж</div>
+        <div class="chat-chip" onclick="sendQuickChatMsg('📞 Перезвоните мне')">📞 Перезвоните мне</div>
+      </div>
+    </div>
+
+    <div class="chat-box-footer">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Напишите ваш вопрос..." onkeypress="if(event.key==='Enter') sendUserChatMsg()">
+      <button class="chat-send-btn" onclick="sendUserChatMsg()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODALS
+       ========================================================================== -->
+  <!-- Callback Modal -->
+  <div class="modal-overlay" id="modalCallback">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalCallback')">&times;</button>
+      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Забронировать номер</h3>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Оставьте номер, и администратор «Азов-Дизайн» свяжется с вами в течение 5 минут для подтверждения брони.</p>
+      
+      <form onsubmit="handleFormSubmit(event, 'Заявка на бронирование')">
+        <div class="form-group">
+          <label class="form-label">Ваше имя</label>
+          <input type="text" class="form-control" placeholder="Александр" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Номер телефона</label>
+          <input type="tel" class="form-control" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Подтвердить бронь</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Plan Request Modal -->
+  <div class="modal-overlay" id="modalPlan">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('modalPlan')">&times;</button>
+      <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;" id="modalPlanTitle">Бронирование номера</h3>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;" id="modalPlanSub">Укажите ваш контактный номер для фиксации лучших условий.</p>
+
+      <form onsubmit="handleFormSubmit(event, 'Бронь конкретного номера')">
+        <div class="form-group">
+          <label class="form-label">Ваше имя</label>
+          <input type="text" class="form-control" placeholder="Александр" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Номер телефона</label>
+          <input type="tel" class="form-control" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Забронировать номер</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo" style="margin-bottom: 16px;">
+            <div class="logo-icon">🌊</div>
+            <span>Азов-Дизайн</span>
+          </a>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+            Апартаменты у&nbsp; моря в&nbsp;Голубицкой.<br>
+            Краснодарский край, Темрюкский район.
+          </p>
+          <div style="font-size: 15px; font-weight: 700;">
+            Тел: <a href="tel:+79184696561" style="color: var(--accent);">+7 (918) 469-65-61</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul class="footer-links">
+            <li><a href="#about">Об апартаментах</a></li>
+            <li><a href="#apartments">Номера и цены</a></li>
+            <li><a href="#quiz">Подбор дат</a></li>
+            <li><a href="#calc">Калькулятор</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Услуги</h4>
+          <ul class="footer-links">
+            <li><a href="#about">Подогреваемый бассейн</a></li>
+            <li><a href="#about">Собственные кухни</a></li>
+            <li><a href="#about">Мангальные зоны</a></li>
+            <li><a href="#contacts">Трансфер</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Официально</h4>
+          <ul class="footer-links">
+            <li><a href="#contacts">Контакты</a></li>
+            <li><a href="#" onclick="alert('Данные защищены 152-ФЗ РФ.'); return false;">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Апартаменты «Азов-Дизайн». Все права защищены. Отдых на Азовском море.</div>
+        <div>ст.&nbsp;Голубицкая, Краснодарский край</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT LOGIC
+       ========================================================================== -->
+  <script>
+    /* 1. Theme Engine & Winking Switcher */
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    const savedTheme = localStorage.getItem('azov_theme') || 'light';
+    htmlEl.setAttribute('data-theme', savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', newTheme);
+      localStorage.setItem('azov_theme', newTheme);
+    });
+
+    /* 2. Mobile Drawer Navigation */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerClose = document.getElementById('drawerClose');
+
+    function openDrawer() {
+      mobileDrawer.classList.add('active');
+      drawerOverlay.classList.add('active');
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.remove('active');
+      drawerOverlay.classList.remove('active');
+    }
+
+    mobileMenuBtn.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerOverlay.addEventListener('click', closeDrawer);
+
+    /* 3. Hero Background Slider */
+    const slides = document.querySelectorAll('.hero-slide');
+    let currentSlide = 0;
+
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 5000);
+
+    /* 4. Intersection Observer for Fade-in Effects */
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    /* 5. Apartment Filter Logic */
+    function filterCatalog(type, btn) {
+      document.querySelectorAll('.catalog-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.apartment-card');
+      cards.forEach(card => {
+        if (type === 'all' || card.getAttribute('data-type') === type) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    /* 6. Quiz Logic */
+    let currentQuizStep = 1;
+    let quizData = {};
+
+    function selectQuizOption(el, value) {
+      const parent = el.closest('.quiz-options-grid');
+      parent.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+      el.classList.add('selected');
+      quizData[`step${currentQuizStep}`] = value;
+    }
+
+    function updateQuizProgress() {
+      const progress = (currentQuizStep / 3) * 100;
+      document.getElementById('quizProgress').style.width = `${progress}%`;
+    }
+
+    function nextQuizStep(step) {
+      document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+      document.getElementById(`quizStep${step}`).classList.add('active');
+      currentQuizStep = step;
+      updateQuizProgress();
+    }
+
+    function prevQuizStep(step) {
+      document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+      document.getElementById(`quizStep${step}`).classList.add('active');
+      currentQuizStep = step;
+      updateQuizProgress();
+    }
+
+    function handleQuizSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('quizName').value;
+      const phone = document.getElementById('quizPhone').value;
+      alert(`Спасибо, ${name}! Подборка свободного жилья в «Азов-Дизайн» со скидкой 15% отправлена на номер ${phone}.`);
+      e.target.reset();
+      nextQuizStep(1);
+    }
+
+    /* 7. Dynamic Booking Calculator */
+    function updateBookingCalc() {
+      const nights = parseInt(document.getElementById('rangeNights').value);
+      const pricePerNight = parseInt(document.getElementById('selectCategory').value);
+
+      const totalPrice = nights * pricePerNight;
+
+      document.getElementById('valNights').innerText = nights + ' ночей';
+      document.getElementById('resTotalPrice').innerText = totalPrice.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    /* 8. Leaflet Interactive Map Engine */
+    document.addEventListener('DOMContentLoaded', () => {
+      updateBookingCalc();
+
+      // Coordinates for Golubitskaya, Sea of Azov
+      const lat = 45.3248;
+      const lng = 37.2758;
+
+      const map = L.map('map', { scrollWheelZoom: false }).setView([lat, lng], 14);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      const customIcon = L.divIcon({
+        className: 'custom-map-pin',
+        html: `<div style="background: #0284C7; color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">🌊</div>`,
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+      });
+
+      L.marker([lat, lng], { icon: customIcon }).addTo(map)
+        .bindPopup(`
+          <div style="font-family: 'Inter', sans-serif; padding: 4px;">
+            <strong style="color: #0284C7; font-size: 15px;">Апартаменты «Азов-Дизайн»</strong><br>
+            <span>ст. Голубицкая, Азовское море</span><br>
+            <small style="color: #64748B;">Первая линия моря, бассейн</small><br>
+            <a href="tel:+79184696561" style="color: #0284C7; font-weight: bold; text-decoration: none;">+7 (918) 469-65-61</a>
+          </div>
+        `).openPopup();
+    });
+
+    /* 9. Interactive Online Chat Engine */
+    const chatToggle = document.getElementById('chatToggle');
+    const chatPopup = document.getElementById('chatPopup');
+    const chatClose = document.getElementById('chatClose');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+
+    chatToggle.addEventListener('click', () => {
+      chatPopup.classList.toggle('active');
+    });
+
+    chatClose.addEventListener('click', () => {
+      chatPopup.classList.remove('active');
+    });
+
+    function sendQuickChatMsg(text) {
+      appendUserMsg(text);
+      respondChatMsg(text);
+    }
+
+    function sendUserChatMsg() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendUserMsg(text);
+      chatInput.value = '';
+      respondChatMsg(text);
+    }
+
+    function appendUserMsg(text) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'chat-msg user';
+      msgDiv.innerText = text;
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function respondChatMsg(userQuery) {
+      setTimeout(() => {
+        const mgrDiv = document.createElement('div');
+        mgrDiv.className = 'chat-msg manager';
+
+        if (userQuery.includes('цены') || userQuery.includes('стоимость')) {
+          mgrDiv.innerHTML = 'Цены в «Азов-Дизайн» начинаются от 3 500 ₽/сут за студию и 5 200 ₽/сут за делюкс с террасой. Оставьте номер телефона, я вышлю свободный прайс!';
+        } else if (userQuery.includes('даты') || userQuery.includes('Свободные')) {
+          mgrDiv.innerHTML = 'Открыто бронирование на весь сезон 2026! Напишите интересующий вас период заезда, и я проверю наличие свободных номеров.';
+        } else if (userQuery.includes('бассейн') || userQuery.includes('пляж')) {
+          mgrDiv.innerHTML = 'У нас подогреваемый открытый бассейн с шезлонгами, а до золотого песчаного пляжа Азовского моря — всего 2 минуты пешком!';
+        } else {
+          mgrDiv.innerHTML = 'Спасибо за ваше обращение! Оставьте телефон, и я перезвоню вам в течение 3 минут с полной информацией по бронированию.';
+        }
+
+        chatBody.appendChild(mgrDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 800);
+    }
+
+    /* 10. Modals Control */
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function openPlanModal(title, price) {
+      document.getElementById('modalPlanTitle').innerText = `Бронирование: ${title}`;
+      document.getElementById('modalPlanSub').innerText = `Стоимость ${price}. Зафиксируйте даты без предоплаты.`;
+      openModal('modalPlan');
+    }
+
+    function handleFormSubmit(e, formName) {
+      e.preventDefault();
+      alert(`Спасибо! Ваша заявка ("${formName}") получена. Администратор апартаментов «Азов-Дизайн» свяжется с вами по указанному номеру.`);
+      e.target.reset();
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+    }
+  </script>
+</body>
+</html>
